@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YT Worker Dashboard</title>
+    <style>body{font-family:Arial;margin:24px}table{border-collapse:collapse;width:100%;margin-bottom:20px}th,td{border:1px solid #ccc;padding:6px}</style>
+</head>
+<body>
+<h1>AI YouTube Automation Dashboard</h1>
+<h2>Recent Video Plans</h2>
+<table><tr><th>Date</th><th>Title</th><th>Category</th><th>Status</th></tr>
+{% for p in plans %}<tr><td>{{ p.planned_date }}</td><td>{{ p.title }}</td><td>{{ p.category }}</td><td>{{ p.status }}</td></tr>{% endfor %}
+</table>
+
+<h2>Top Topic Scores</h2>
+<table><tr><th>Topic</th><th>Category</th><th>Score</th></tr>
+{% for t in topics %}<tr><td>{{ t.topic }}</td><td>{{ t.category }}</td><td>{{ '%.3f'|format(t.score) }}</td></tr>{% endfor %}
+</table>
+
+<h2>Best Publish Strategy</h2>
+<p>Hour: {{ best.best_publish_hour if best else 'N/A' }} | Category: {{ best.best_category if best else 'N/A' }} | Title Style: {{ best.best_title_style if best else 'N/A' }}</p>
+
+<h2>Recent Incidents</h2>
+<table><tr><th>Service</th><th>Severity</th><th>Message</th><th>At</th></tr>
+{% for i in incidents %}<tr><td>{{ i.service }}</td><td>{{ i.severity }}</td><td>{{ i.message }}</td><td>{{ i.created_at }}</td></tr>{% endfor %}
+</table>
+</body>
+</html>
